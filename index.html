@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安心签到</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: rgba(255, 250, 243, 0.92);
+      --card: #fffdf9;
+      --text: #243038;
+      --muted: #66757f;
+      --accent: #d96c3f;
+      --accent-deep: #ab4d27;
+      --ok: #2f7d4e;
+      --warn: #b7791f;
+      --danger: #b54141;
+      --shadow: 0 20px 60px rgba(64, 45, 28, 0.16);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(217, 108, 63, 0.18), transparent 30%),
+        radial-gradient(circle at right 20%, rgba(95, 143, 106, 0.14), transparent 28%),
+        linear-gradient(160deg, #f8f1e7 0%, #f1e7d8 48%, #e9ddd0 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .shell {
+      width: min(1080px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: 48px 32px 24px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.18)),
+        linear-gradient(120deg, rgba(217, 108, 63, 0.14), rgba(47, 125, 78, 0.08));
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+    }
+
+    .hero p {
+      margin: 14px 0 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 20px;
+      padding: 0 32px 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(64, 45, 28, 0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: rgba(217, 108, 63, 0.12);
+      color: var(--accent-deep);
+    }
+
+    .sign-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .status-box {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #fff8f2, #fffefb);
+      border: 1px solid rgba(217, 108, 63, 0.12);
+    }
+
+    .status-label {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status-value {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+    }
+
+    .status-value.ok {
+      color: var(--ok);
+    }
+
+    .status-value.warn {
+      color: var(--warn);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #ea8b56);
+      box-shadow: 0 12px 24px rgba(217, 108, 63, 0.28);
+    }
+
+    .secondary {
+      color: var(--accent-deep);
+      background: rgba(217, 108, 63, 0.1);
+    }
+
+    .ghost {
+      color: var(--text);
+      background: rgba(36, 48, 56, 0.07);
+    }
+
+    .tips {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tip {
+      padding: 16px;
+      border-radius: 18px;
+      background: #faf6f0;
+      border-left: 4px solid #e0b15e;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .side {
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .clock {
+      display: grid;
+      gap: 8px;
+    }
+
+    .clock-time {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .contact-list,
+    .record-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .list-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f7f3ed;
+    }
+
+    .list-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .record-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .record-tag {
+      flex: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(47, 125, 78, 0.12);
+      color: var(--ok);
+    }
+
+    .footer {
+      padding: 0 32px 32px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .grid,
+      .footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge">独居关怀 · 每日签到</span>
+      <h1>安心签到</h1>
+      <p>每天轻点一次，留下“我今天平安”的记录。页面会在本机保存签到时间，适合独居人士自查，也方便家人查看最近一次报平安的时间。</p>
+    </section>
+
+    <section class="grid">
+      <div class="sign-panel">
+        <article class="card">
+          <div class="status-box">
+            <p class="status-label">今日状态</p>
+            <p id="statusText" class="status-value warn">尚未签到</p>
+            <p id="lastCheckin" class="muted">最近记录：暂无</p>
+          </div>
+          <div class="actions" style="margin-top: 18px;">
+            <button id="checkinBtn" class="primary">立即签到</button>
+            <button id="safeNoteBtn" class="secondary">记录“今晚已到家”</button>
+            <button id="resetBtn" class="ghost">清空记录</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>今日提醒</h2>
+          <div class="tips">
+            <div class="tip">起床后先签到，再喝水、拉开窗帘，避免长时间无人知晓你的状态。</div>
+            <div class="tip">若身体不适、情绪低落或连续两天忘记签到，建议主动联系家人或朋友。</div>
+            <div class="tip">可把这个页面固定到手机桌面，形成每天固定的生活动作。</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="side">
+        <article class="card">
+          <div class="clock">
+            <span class="muted">当前时间</span>
+            <span id="timeNow" class="clock-time">--:--</span>
+            <span id="dateNow" class="muted">----</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>紧急联系人</h2>
+          <div class="contact-list">
+            <div class="list-item">
+              <strong>家人</strong>
+              <span class="muted">建议填写常用电话，并约定未签到后的联系规则。</span>
+            </div>
+            <div class="list-item">
+              <strong>邻居 / 物业</strong>
+              <span class="muted">建议保留能上门确认情况的联系人。</span>
+            </div>
+            <div class="list-item">
+              <strong>急救电话</strong>
+              <span class="muted">中国大陆 120，火警 119，报警 110。</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>最近记录</h2>
+          <div id="recordList" class="record-list"></div>
+        </article>
+      </aside>
+    </section>
+
+    <div class="footer">
+      本页面为前端本地示例，签到数据仅保存在当前浏览器的 `localStorage` 中。
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "solo-checkin-records";
+    const statusText = document.getElementById("statusText");
+    const lastCheckin = document.getElementById("lastCheckin");
+    const timeNow = document.getElementById("timeNow");
+    const dateNow = document.getElementById("dateNow");
+    const recordList = document.getElementById("recordList");
+
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function formatDateTime(value) {
+      const date = new Date(value);
+      return new Intl.DateTimeFormat("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(date);
+    }
+
+    function isToday(value) {
+      const date = new Date(value);
+      const now = new Date();
+      return date.getFullYear() === now.getFullYear()
+        && date.getMonth() === now.getMonth()
+        && date.getDate() === now.getDate();
+    }
+
+    function renderClock() {
+      const now = new Date();
+      timeNow.textContent = now.toLocaleTimeString("zh-CN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      dateNow.textContent = now.toLocaleDateString("zh-CN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      });
+    }
+
+    function renderRecords() {
+      const records = loadRecords();
+      recordList.innerHTML = "";
+
+      if (!records.length) {
+        recordList.innerHTML = '<div class="list-item muted">还没有签到记录。</div>';
+        statusText.textContent = "尚未签到";
+        statusText.className = "status-value warn";
+        lastCheckin.textContent = "最近记录：暂无";
+        return;
+      }
+
+      const latest = records[0];
+      lastCheckin.textContent = `最近记录：${formatDateTime(latest.time)} · ${latest.label}`;
+
+      if (isToday(latest.time)) {
+        statusText.textContent = "今天已签到";
+        statusText.className = "status-value ok";
+      } else {
+        statusText.textContent = "今天待签到";
+        statusText.className = "status-value warn";
+      }
+
+      records.slice(0, 5).forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "list-item record-item";
+        row.innerHTML = `
+          <div>
+            <strong>${item.label}</strong>
+            <span class="muted">${formatDateTime(item.time)}</span>
+          </div>
+          <span class="record-tag">${isToday(item.time) ? "今日" : "历史"}</span>
+        `;
+        recordList.appendChild(row);
+      });
+    }
+
+    function addRecord(label) {
+      const records = loadRecords();
+      records.unshift({ label, time: Date.now() });
+      saveRecords(records.slice(0, 20));
+      renderRecords();
+    }
+
+    document.getElementById("checkinBtn").addEventListener("click", () => {
+      addRecord("已平安签到");
+    });
+
+    document.getElementById("safeNoteBtn").addEventListener("click", () => {
+      addRecord("今晚已到家");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderRecords();
+    });
+
+    renderClock();
+    renderRecords();
+    setInterval(renderClock, 1000);
+  </script>
+</body>
+</html>

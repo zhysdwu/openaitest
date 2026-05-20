@@ -257,7 +257,7 @@
     <section class="hero">
       <span class="badge">独居关怀 · 每日签到</span>
       <h1>安心签到</h1>
-      <p>每天轻点一次，留下“我今天平安”的记录。页面会在本机保存签到时间，适合独居人士自查，也方便家人查看最近一次报平安的时间。</p>
+      <p>每天轻点一次，留下“我今天平安”的记录。页面会在本机保存签到时间，帮助你养成稳定的自我关怀习惯，也方便家人随时了解你最近一次报平安的时间。</p>
     </section>
 
     <section class="grid">
@@ -265,22 +265,22 @@
         <article class="card">
           <div class="status-box">
             <p class="status-label">今日状态</p>
-            <p id="statusText" class="status-value warn">尚未签到</p>
-            <p id="lastCheckin" class="muted">最近记录：暂无</p>
+            <p id="statusText" class="status-value warn">等待你的签到</p>
+            <p id="lastCheckin" class="muted">最近记录：暂无（从今天开始吧）</p>
           </div>
           <div class="actions" style="margin-top: 18px;">
             <button id="checkinBtn" class="primary">立即签到</button>
             <button id="safeNoteBtn" class="secondary">记录“今晚已到家”</button>
-            <button id="resetBtn" class="ghost">清空记录</button>
+            <button id="resetBtn" class="ghost">重置记录</button>
           </div>
         </article>
 
         <article class="card">
           <h2>今日提醒</h2>
           <div class="tips">
-            <div class="tip">起床后先签到，再喝水、拉开窗帘，避免长时间无人知晓你的状态。</div>
-            <div class="tip">若身体不适、情绪低落或连续两天忘记签到，建议主动联系家人或朋友。</div>
-            <div class="tip">可把这个页面固定到手机桌面，形成每天固定的生活动作。</div>
+            <div class="tip">起床后先签到，再喝水、拉开窗帘，让关心你的人更安心，也让自己更踏实。</div>
+            <div class="tip">若身体不适、情绪低落或连续两天忘记签到，建议主动联系家人或朋友，获得及时支持。</div>
+            <div class="tip">把这个页面固定到手机桌面，给自己一个轻松可坚持的日常小仪式。</div>
           </div>
         </article>
       </div>
@@ -299,11 +299,11 @@
           <div class="contact-list">
             <div class="list-item">
               <strong>家人</strong>
-              <span class="muted">建议填写常用电话，并约定未签到后的联系规则。</span>
+              <span class="muted">建议填写常用电话，并提前约定“未签到时如何联系”的小规则。</span>
             </div>
             <div class="list-item">
               <strong>邻居 / 物业</strong>
-              <span class="muted">建议保留能上门确认情况的联系人。</span>
+              <span class="muted">建议保留遇到需要时可上门确认情况的联系人。</span>
             </div>
             <div class="list-item">
               <strong>急救电话</strong>
@@ -320,7 +320,7 @@
     </section>
 
     <div class="footer">
-      本页面为前端本地示例，签到数据仅保存在当前浏览器的 `localStorage` 中。
+      本页面为纯前端本地示例，签到数据仅保存在当前浏览器的 `localStorage` 中。
     </div>
   </main>
 
@@ -383,10 +383,10 @@
       recordList.innerHTML = "";
 
       if (!records.length) {
-        recordList.innerHTML = '<div class="list-item muted">还没有签到记录。</div>';
-        statusText.textContent = "尚未签到";
+        recordList.innerHTML = '<div class="list-item muted">还没有签到记录，从今天开始吧。</div>';
+        statusText.textContent = "等待你的签到";
         statusText.className = "status-value warn";
-        lastCheckin.textContent = "最近记录：暂无";
+        lastCheckin.textContent = "最近记录：暂无（从今天开始吧）";
         return;
       }
 
@@ -397,7 +397,7 @@
         statusText.textContent = "今天已签到";
         statusText.className = "status-value ok";
       } else {
-        statusText.textContent = "今天待签到";
+        statusText.textContent = "今天还没签到";
         statusText.className = "status-value warn";
       }
 
